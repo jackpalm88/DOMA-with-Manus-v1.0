@@ -41,10 +41,10 @@
 - [x] Ensure responsive design
 
 ## Phase 7: Deployment
-- [ ] Build production bundle
-- [ ] Test deployed version
-- [ ] Create checkpoint
-- [ ] Deliver to user
+- [x] Build production bundle
+- [x] Test deployed version
+- [x] Create checkpoint
+- [x] Deliver to user
 
 
 
