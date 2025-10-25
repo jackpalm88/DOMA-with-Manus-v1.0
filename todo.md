@@ -58,3 +58,11 @@
 - Phase 6: ✅ Complete - Testing and optimization
 - Phase 7: 🚀 Ready for deployment
 
+
+
+
+## Bug Fixes
+- [x] Fix API key not being passed to Gemini API calls (403 error)
+- [x] Switched to correct @google/genai SDK for Imagen API
+- [x] Fixed TypeScript errors in gemini.ts and GenerateView.tsx
+

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { PromptData, ImageFile, Notification, Template } from '../types';
 import { FIELD_LABELS, FIELD_DESCRIPTIONS, STYLE_PRESETS, DEFAULT_PROMPT } from '../constants';
-import { generateImage, generateFullIdea, remixScene, buildPromptFromFields } from '../services/gemini';
+import { generateImage, inspireMe, remixScene, buildPromptFromFields } from '../services/gemini';
 import { templateStorage, historyStorage } from '../services/storage';
 import { Button } from './ui/button';
 import { Spinner, MiniSpinner } from './Spinner';
@@ -73,11 +73,7 @@ export default function GenerateView({ setNotification }: GenerateViewProps) {
   const handleInspireMe = async () => {
     setIsInspiring(true);
     try {
-      const referenceImages = {
-        subject: subjectImage?.file,
-        environment: environmentImage?.file,
-      };
-      const inspired = await generateFullIdea(referenceImages);
+      const inspired = await inspireMe();
       setPromptData(inspired);
       setNotification({ type: 'success', message: 'New scene idea generated!' });
     } catch (error: any) {
@@ -90,7 +86,12 @@ export default function GenerateView({ setNotification }: GenerateViewProps) {
   const handleRemixScene = async () => {
     setIsRemixing(true);
     try {
-      const remixed = await remixScene(promptData, lockedFields, remixHint);
+      // Convert lockedFields object to Set
+      const lockedSet = new Set<keyof PromptData>();
+      (Object.keys(lockedFields) as Array<keyof PromptData>).forEach((key) => {
+        if (lockedFields[key]) lockedSet.add(key);
+      });
+      const remixed = await remixScene(promptData, lockedSet, remixHint);
       setPromptData(remixed);
       setRemixHint('');
       setNotification({ type: 'success', message: 'Scene remixed!' });
